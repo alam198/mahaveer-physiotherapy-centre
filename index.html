@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahaveer Physiotherapy Centre · Pain relief without medicine</title>
+<meta name="description" content="Physiotherapy, cupping (hijama) and electrotherapy for back pain, neck pain, knee pain, sciatica and more. Book your appointment on WhatsApp.">
+<!--
+  DEMO CONTENT TO CONFIRM WITH CLIENT BEFORE LAUNCH:
+  doctor name, hours (phone, email and Lucknow address are TechFami demo details),
+  all stats (patients, %, rating), and the 3 reviews (replace with real Google reviews).
+-->
+<script>
+  // Hide hero pieces until GSAP reveals them (skipped for reduced motion)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anim');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  /* Colors taken from the clinic's own navy / saffron / sky-blue bed covers */
+  @theme {
+    --font-display: "Gabarito", system-ui, sans-serif;
+    --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+    --font-hindi: "Tiro Devanagari Hindi", serif;
+    --color-navy: #13233f;
+    --color-navy-deep: #0b1730;
+    --color-saffron: #f2b134;
+    --color-saffron-dark: #d9951a;
+    --color-sky: #9bbbe0;
+    --color-cream: #f7f4ec;
+    --color-sand: #ece5d6;
+    --color-wa: #1fa855;
+  }
+</style>
+<style>
+  /* Only custom CSS: pre-animation hiding, pulse dot, reduced motion */
+  .js-anim [data-hero], .js-anim .w { visibility: hidden; }
+  .pulse-dot::after{content:"";position:absolute;inset:0;border-radius:9999px;background:inherit;animation:ping 1.8s ease-out infinite}
+  @keyframes ping{to{transform:scale(2.4);opacity:0}}
+  /* floating buttons: soft glow ring that breathes outward */
+  .fab-glow{animation:fabGlow 2.4s ease-out infinite}
+  .fab-glow-delay{animation-delay:1.2s}
+  @keyframes fabGlow{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.7);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.fab-glow{animation:none;opacity:0}}
+  /* print only the rate list */
+  @media print{body *{visibility:hidden}#prices,#prices *{visibility:visible}#prices{position:absolute;inset:0 auto auto 0;width:100%}.price-row{display:grid!important}}
+  @media (prefers-reduced-motion:reduce){.pulse-dot::after{display:none}*{transition:none!important}}
+</style>
+</head>
+<body class="bg-cream text-navy font-sans antialiased">
+
+<!-- ============ TOP BAR ============ -->
+<div class="bg-navy-deep text-cream/80 text-[13px]">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 h-10 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-saffron"></i>Mon–Sat 9 AM – 8 PM<span class="hidden sm:inline">&nbsp;· Sun 10 AM – 1 PM</span></span>
+      <span class="hidden md:flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-saffron"></i>Hazratganj, Lucknow, Uttar Pradesh 226001</span>
+    </div>
+    <div class="flex items-center gap-5"><a href="mailto:info@techfami.com" class="hidden lg:flex items-center gap-1.5 hover:text-saffron transition-colors"><i data-lucide="mail" class="w-3.5 h-3.5 text-saffron"></i>info@techfami.com</a><a href="tel:+919930870979" class="flex items-center gap-1.5 hover:text-saffron transition-colors"><i data-lucide="phone" class="w-3.5 h-3.5 text-saffron"></i>+91 99308 70979</a></div>
+  </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header id="nav" class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-transparent transition-[border-color,box-shadow] duration-300">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 h-[76px] flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3 shrink-0" aria-label="Mahaveer Physiotherapy Centre home">
+      <span class="grid place-items-center w-11 h-11 rounded-2xl bg-navy text-saffron rotate-[-6deg]"><i data-lucide="activity" class="w-6 h-6 rotate-[6deg]" stroke-width="2.5"></i></span>
+      <span class="leading-none">
+        <span class="block font-display font-extrabold text-[22px] tracking-tight">Mahaveer</span>
+        <span class="block text-[11px] font-semibold uppercase tracking-[.16em] text-navy/55 mt-1">Physiotherapy Centre</span>
+      </span>
+    </a>
+    <nav class="hidden xl:flex items-center gap-1 text-[15px] font-medium whitespace-nowrap" aria-label="Main">
+      <a href="#" class="px-4 py-2 rounded-full bg-navy/[.06]">Home</a>
+      <a href="#treatments" class="px-4 py-2 rounded-full hover:bg-navy/[.06] transition-colors">Treatments</a>
+      <a href="#treatments" class="px-4 py-2 rounded-full hover:bg-navy/[.06] transition-colors flex items-center gap-1.5">Cupping (Hijama)<span class="text-[10px] font-bold uppercase bg-saffron text-navy rounded-full px-1.5 py-0.5">Popular</span></a>
+      <a href="#prices" class="px-4 py-2 rounded-full hover:bg-navy/[.06] transition-colors">Prices</a>
+      <a href="#process" class="px-4 py-2 rounded-full hover:bg-navy/[.06] transition-colors">How it works</a>
+      <a href="#book" class="px-4 py-2 rounded-full hover:bg-navy/[.06] transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:+919930870979" class="hidden sm:grid place-items-center w-11 h-11 rounded-full border border-navy/15 hover:border-navy hover:bg-navy hover:text-cream transition-colors" aria-label="Call the clinic"><i data-lucide="phone-call" class="w-[18px] h-[18px]"></i></a>
+      <a href="#book" class="group hidden sm:inline-flex items-center gap-2 rounded-full bg-navy text-cream pl-5 pr-2 py-2 font-semibold text-[15px] hover:bg-navy-deep active:scale-95 transition">
+        Book appointment
+        <span class="grid place-items-center w-8 h-8 rounded-full bg-saffron text-navy transition-transform group-hover:rotate-[-45deg]"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+      </a>
+      <button id="menuBtn" class="xl:hidden grid place-items-center w-11 h-11 rounded-full bg-navy text-cream active:scale-95 transition" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="xl:hidden grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
+    <div class="overflow-hidden">
+      <nav class="px-5 pb-6 pt-2 flex flex-col gap-1 text-lg font-medium border-t border-navy/10">
+        <a href="#" class="py-3 border-b border-navy/10">Home</a>
+        <a href="#treatments" class="py-3 border-b border-navy/10">Treatments</a>
+        <a href="#treatments" class="py-3 border-b border-navy/10">Cupping (Hijama)</a>
+        <a href="#prices" class="py-3 border-b border-navy/10">Prices</a>
+        <a href="#process" class="py-3 border-b border-navy/10">How it works</a>
+        <a href="#book" class="py-3">Contact</a>
+        <a href="#book" class="mt-3 text-center rounded-full bg-navy text-cream py-3.5 font-semibold">Book appointment</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO · animation 01 Hero reveal ============ -->
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full bg-sky/25 blur-3xl"></div>
+  <div class="pointer-events-none absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-saffron/15 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8 pt-12 lg:pt-20 pb-16 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <div class="lg:col-span-6">
+      <span data-hero="fade" class="inline-flex items-center gap-2 rounded-full bg-white border border-navy/10 pl-1.5 pr-4 py-1.5 text-[13px] font-medium shadow-sm">
+        <span class="grid place-items-center w-6 h-6 rounded-full bg-saffron/25 text-saffron-dark"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></span>
+        Physiotherapy · Cupping (Hijama)<span class="hidden sm:inline">&nbsp;· Electrotherapy</span>
+      </span>
+
+      <h1 class="font-display font-extrabold text-[44px] sm:text-6xl lg:text-[68px] leading-[1.04] tracking-tight mt-6">
+        <span class="w inline-block">Move</span> <span class="w inline-block">freely</span> <span class="w inline-block">again,</span>
+        <span class="w inline-block">without</span> <span class="w inline-block">the</span>
+        <span class="w inline-block relative">pain.<svg class="absolute left-0 -bottom-2 w-full h-3 text-saffron overflow-visible" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path id="underline" d="M2 9 C 40 2, 80 2, 118 7" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+      </h1>
+
+      <p data-hero="fade" class="font-hindi text-2xl text-navy/70 mt-6">दर्द से राहत, बिना दवा के</p>
+      <p data-hero="fade" class="text-lg text-navy/65 mt-3 max-w-[34rem] leading-relaxed">Back, neck, knee or shoulder pain? Our physiotherapist finds the cause and treats it with exercise therapy, modern machines and cupping, so you heal properly, not just for today.</p>
+
+      <div data-hero="fade" class="mt-8 flex flex-wrap gap-3">
+        <a href="#book" class="inline-flex items-center gap-2.5 rounded-full bg-saffron text-navy px-7 py-4 font-semibold hover:bg-saffron-dark hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(217,149,26,.8)] active:scale-95 transition"><i data-lucide="calendar-check" class="w-5 h-5"></i>Book appointment</a>
+        <a href="https://wa.me/919930870979" class="inline-flex items-center gap-2.5 rounded-full bg-white border border-navy/15 px-7 py-4 font-semibold hover:border-wa hover:text-wa active:scale-95 transition">
+          <svg class="w-5 h-5 text-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <ul data-hero="fade" class="mt-10 grid sm:grid-cols-3 gap-4 text-sm">
+        <li class="flex items-start gap-3"><span class="grid place-items-center shrink-0 w-10 h-10 rounded-xl bg-navy text-saffron"><i data-lucide="badge-check" class="w-5 h-5"></i></span><span><b class="block font-semibold">Qualified physio</b><span class="text-navy/55">BPT, years of practice</span></span></li>
+        <li class="flex items-start gap-3"><span class="grid place-items-center shrink-0 w-10 h-10 rounded-xl bg-navy text-saffron"><i data-lucide="zap" class="w-5 h-5"></i></span><span><b class="block font-semibold">Modern machines</b><span class="text-navy/55">IFT, TENS, ultrasound</span></span></li>
+        <li class="flex items-start gap-3"><span class="grid place-items-center shrink-0 w-10 h-10 rounded-xl bg-navy text-saffron"><i data-lucide="shield-check" class="w-5 h-5"></i></span><span><b class="block font-semibold">Hygienic cupping</b><span class="text-navy/55">Single-use cups</span></span></li>
+      </ul>
+    </div>
+
+    <div data-hero="media" class="lg:col-span-6 relative">
+      <div class="relative pl-[18%] sm:pl-[22%] pb-[14%]">
+        <div class="absolute top-6 right-[-12px] bottom-[18%] left-[24%] rounded-[2rem] bg-saffron rotate-2"></div>
+        <figure class="relative rounded-[2rem] overflow-hidden shadow-[0_40px_80px_-40px_rgba(11,23,48,.6)] aspect-[4/3.6]">
+          <img src="images/treatment-room.jpg" alt="Mahaveer Physiotherapy Centre treatment room with physiotherapy machines" class="w-full h-full object-cover contrast-[1.06] saturate-[1.08]">
+          <figcaption class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur px-3 py-1.5 text-xs font-semibold"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-saffron-dark"></i>Inside our clinic</figcaption>
+        </figure>
+        <figure class="absolute left-0 bottom-0 w-[38%] aspect-[3/4.4] rounded-[1.5rem] overflow-hidden border-[6px] border-cream shadow-xl -rotate-3 hover:rotate-0 transition-transform duration-500">
+          <img src="images/cupping.jpg" alt="Cupping (hijama) therapy session on a patient's back" class="w-full h-full object-cover object-top contrast-[1.05]">
+          <figcaption class="absolute bottom-2 left-2 right-2 text-center rounded-lg bg-navy/85 text-cream text-[11px] font-semibold py-1">Cupping therapy</figcaption>
+        </figure>
+        <div data-hero="card" class="absolute -top-3 right-2 sm:right-6 bg-white rounded-2xl px-4 py-3 shadow-[0_20px_40px_-20px_rgba(11,23,48,.45)] flex items-center gap-3">
+          <span class="grid place-items-center w-10 h-10 rounded-xl bg-saffron/20 text-saffron-dark"><i data-lucide="star" class="w-5 h-5 fill-current"></i></span>
+          <span class="leading-tight"><b class="font-display text-xl">4.9</b><span class="block text-xs text-navy/55">Google rating</span></span>
+        </div>
+        <div data-hero="card" class="absolute right-0 sm:right-4 bottom-[4%] bg-navy text-cream rounded-2xl px-5 py-4 shadow-xl">
+          <span class="flex items-center gap-2 text-xs text-cream/70"><span class="pulse-dot relative w-2 h-2 rounded-full bg-wa"></span>Open today</span>
+          <b class="block font-display text-lg mt-1">9:00 AM – 8:00 PM</b>
+          <span class="text-xs text-cream/60">Walk-ins welcome</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative border-y border-navy/10 bg-white/60">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 py-5 flex items-center gap-5">
+      <span class="shrink-0 text-xs font-bold uppercase tracking-[.16em] text-navy/50">We treat</span>
+      <div class="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="person-standing" class="w-4 h-4 text-saffron-dark"></i>Back pain</span>
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="activity" class="w-4 h-4 text-saffron-dark"></i>Neck & cervical</span>
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="bone" class="w-4 h-4 text-saffron-dark"></i>Knee pain</span>
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="zap" class="w-4 h-4 text-saffron-dark"></i>Sciatica</span>
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="hand" class="w-4 h-4 text-saffron-dark"></i>Frozen shoulder</span>
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="heart-pulse" class="w-4 h-4 text-saffron-dark"></i>Paralysis rehab</span>
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="dumbbell" class="w-4 h-4 text-saffron-dark"></i>Sports injury</span>
+        <span class="shrink-0 inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-medium"><i data-lucide="brain" class="w-4 h-4 text-saffron-dark"></i>Migraine</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS · animation 05 Count-up stats ============ -->
+<!-- PLACEHOLDER NUMBERS: replace with the clinic's real figures -->
+<section id="results" class="py-24">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-[.16em] text-saffron-dark">Results</p>
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-3">Real people, walking easier every week.</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <!-- ring -->
+      <div class="rounded-3xl bg-white border border-navy/10 p-7 flex items-center gap-6">
+        <div class="relative w-32 h-32 shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90"><circle cx="60" cy="60" r="52" fill="none" stroke="#ece5d6" stroke-width="10"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#f2b134" stroke-width="10" stroke-linecap="round"/></svg>
+          <span class="absolute inset-0 grid place-items-center font-display font-extrabold text-3xl"><span><span data-num="86">86</span>%</span></span>
+        </div>
+        <p class="text-navy/70"><b class="block text-navy text-lg font-semibold">Felt better</b>within their first 6 sessions</p>
+      </div>
+      <!-- bars -->
+      <div class="rounded-3xl bg-white border border-navy/10 p-7">
+        <p class="text-navy/60 text-sm">Patients treated</p>
+        <p class="font-display font-extrabold text-4xl mt-1"><span data-num="1248" data-format="1">1,248</span><span class="text-saffron-dark">+</span></p>
+        <div id="bars" class="mt-5 flex items-end gap-2 h-20">
+          <span class="flex-1 rounded-md bg-sand origin-bottom h-[30%]"></span><span class="flex-1 rounded-md bg-sand origin-bottom h-[42%]"></span><span class="flex-1 rounded-md bg-sand origin-bottom h-[38%]"></span><span class="flex-1 rounded-md bg-sand origin-bottom h-[55%]"></span><span class="flex-1 rounded-md bg-sand origin-bottom h-[63%]"></span><span class="flex-1 rounded-md bg-sand origin-bottom h-[78%]"></span><span class="flex-1 rounded-md bg-saffron origin-bottom h-full"></span>
+        </div>
+        <p class="text-xs text-navy/45 mt-2">Last 7 months</p>
+      </div>
+      <!-- rating + trend -->
+      <div class="rounded-3xl bg-navy text-cream p-7">
+        <p class="text-cream/60 text-sm">Google rating</p>
+        <p class="font-display font-extrabold text-4xl mt-1"><span data-num="4.9" data-dec="1">4.9</span> <span class="text-saffron text-2xl tracking-widest">★★★★★</span></p>
+        <svg viewBox="0 0 300 70" class="mt-4 w-full h-16" aria-hidden="true"><path id="trend" d="M4 60 C 50 55, 70 48, 110 44 S 180 30, 210 24 S 270 10, 296 8" fill="none" stroke="#f2b134" stroke-width="3" stroke-linecap="round"/></svg>
+        <p class="text-xs text-cream/50 mt-1">From 212 patient reviews</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TREATMENTS · animation 06 Bento build ============ -->
+<section id="treatments" class="pb-24">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl"><p class="text-sm font-bold uppercase tracking-[.16em] text-saffron-dark">Treatments</p><h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-3">One clinic for pain, recovery and rehab.</h2></div>
+      <a href="#book" class="group inline-flex items-center gap-2 font-semibold">Ask which treatment suits you <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i></a>
+    </div>
+    <div id="bento" class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[220px_220px_auto]">
+      <article data-tile class="relative overflow-hidden rounded-[28px] md:col-span-2 lg:row-span-2 min-h-80 text-cream group">
+        <img src="images/equipment.jpg" alt="Physiotherapy machines on the treatment table" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent"></div>
+        <div class="relative h-full flex flex-col justify-end p-8">
+          <span class="self-start text-xs font-bold uppercase tracking-[.14em] bg-saffron text-navy rounded-full px-3 py-1">Main treatment</span>
+          <h3 class="font-display font-bold text-3xl mt-4">Physiotherapy</h3>
+          <p class="text-cream/75 mt-2 max-w-md">Hands-on therapy and guided exercises for back, neck, knee and shoulder pain. Every session is planned around your body.</p>
+        </div>
+      </article>
+      <article data-tile class="relative overflow-hidden rounded-[28px] md:row-span-2 min-h-80 text-cream group">
+        <img src="images/cupping.jpg" alt="Cupping therapy on a patient's back" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/40 to-transparent"></div>
+        <div class="relative h-full flex flex-col justify-end p-7">
+          <h3 class="font-display font-bold text-2xl">Cupping (Hijama)</h3>
+          <p class="text-cream/75 mt-2 text-sm">Dry and wet cupping with single-use cups to ease muscle tightness and improve blood flow.</p>
+        </div>
+      </article>
+      <article data-tile class="rounded-[28px] bg-white border border-navy/10 p-6 flex flex-col">
+        <span class="grid place-items-center w-11 h-11 rounded-xl bg-saffron/20 text-saffron-dark"><i data-lucide="zap" class="w-5 h-5"></i></span>
+        <h3 class="font-display font-bold text-xl mt-auto pt-4">Electrotherapy</h3>
+        <p class="text-sm text-navy/60 mt-1">IFT · TENS · Ultrasound</p>
+      </article>
+      <article data-tile class="rounded-[28px] bg-sky/30 p-6 flex flex-col">
+        <span class="grid place-items-center w-11 h-11 rounded-xl bg-white text-navy"><i data-lucide="dumbbell" class="w-5 h-5"></i></span>
+        <h3 class="font-display font-bold text-xl mt-auto pt-4">Exercise & posture</h3>
+        <p class="text-sm text-navy/60 mt-1">Home plan you can follow</p>
+      </article>
+      <article data-tile class="rounded-[28px] bg-navy text-cream p-7 md:col-span-2 flex items-center gap-5">
+        <span class="grid place-items-center shrink-0 w-14 h-14 rounded-2xl bg-saffron text-navy"><i data-lucide="heart-pulse" class="w-6 h-6"></i></span>
+        <div><h3 class="font-display font-bold text-xl">Paralysis & stroke rehab</h3><p class="text-sm text-cream/65 mt-1">Slow, steady programmes to rebuild strength and confidence.</p></div>
+      </article>
+      <article data-tile class="rounded-[28px] bg-saffron p-7 md:col-span-2 lg:col-span-2 flex items-center gap-5">
+        <span class="grid place-items-center shrink-0 w-14 h-14 rounded-2xl bg-navy text-saffron"><i data-lucide="house" class="w-6 h-6"></i></span>
+        <div><h3 class="font-display font-bold text-xl">Home visits</h3><p class="text-sm text-navy/70 mt-1">For elderly and bed-ridden patients nearby. Call to arrange.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICES · treatment rate list ============ -->
+<!-- PLACEHOLDER RATES: replace with the clinic's real charges. The Clinical Establishments Act 2010
+     (adopted by Uttar Pradesh), Central Rules 2012 rule 9(i), requires rates for each service to be
+     displayed at the clinic in the local language and English. This section mirrors that list online. -->
+<section id="prices" class="pb-24">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+      <!-- left: heading + trust -->
+      <div class="min-w-0 lg:col-span-4 lg:sticky lg:top-28 self-start">
+        <p class="text-sm font-bold uppercase tracking-[.16em] text-saffron-dark">Treatment charges</p>
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-3">Clear prices, before you start.</h2>
+        <p class="font-hindi text-2xl text-navy/70 mt-3">उपचार शुल्क सूची</p>
+        <p class="text-navy/65 mt-4 leading-relaxed">Every treatment and its fee is listed here and on the wall at our clinic, in Hindi and English. You pay only what is written. No hidden charges.</p>
+        <ul class="mt-7 space-y-3 text-sm">
+          <li class="flex items-start gap-3"><i data-lucide="badge-indian-rupee" class="w-5 h-5 text-saffron-dark shrink-0 mt-0.5"></i>Fees displayed as per the Clinical Establishments Act rules</li>
+          <li class="flex items-start gap-3"><i data-lucide="receipt-text" class="w-5 h-5 text-saffron-dark shrink-0 mt-0.5"></i>Printed bill for every visit</li>
+          <li class="flex items-start gap-3"><i data-lucide="smartphone" class="w-5 h-5 text-saffron-dark shrink-0 mt-0.5"></i>Cash, UPI and cards accepted</li>
+        </ul>
+        <button id="printRates" class="print:hidden mt-8 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white px-5 py-3 font-semibold hover:border-navy active:scale-95 transition"><i data-lucide="printer" class="w-4 h-4"></i>Print rate list</button>
+      </div>
+
+      <!-- right: filter + list -->
+      <div class="min-w-0 lg:col-span-8">
+        <div class="rounded-[28px] bg-white border border-navy/10 p-5 sm:p-8">
+          <div id="priceTabs" role="tablist" aria-label="Filter treatments" class="print:hidden flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-1 px-1 pb-1">
+            <button role="tab" data-filter="all" aria-selected="true" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors">All</button>
+            <button role="tab" data-filter="physio" aria-selected="false" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors">Physiotherapy</button>
+            <button role="tab" data-filter="machine" aria-selected="false" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors">Machine therapy</button>
+            <button role="tab" data-filter="cupping" aria-selected="false" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors">Cupping</button>
+            <button role="tab" data-filter="package" aria-selected="false" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors">Packages & home visit</button>
+          </div>
+          <ul id="priceList" class="mt-3">
+          <li data-cat="physio" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Consultation & assessment</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹200</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">परामर्श एवं जाँच</span> · First visit · 20–30 min</span>
+          </li>
+          <li data-cat="physio" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Physiotherapy session</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹300</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">फिजियोथेरेपी सत्र</span> · Manual therapy + exercises · 40 min</span>
+          </li>
+          <li data-cat="physio" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Exercise & posture therapy</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹200</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">व्यायाम एवं पोस्चर चिकित्सा</span> · Guided session · 30 min</span>
+          </li>
+          <li data-cat="physio" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Paralysis / stroke rehab session</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹400</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">लकवा पुनर्वास सत्र</span> · 45–60 min</span>
+          </li>
+          <li data-cat="machine" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">IFT therapy</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹150</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">आईएफटी थेरेपी</span> · Per sitting · 15 min</span>
+          </li>
+          <li data-cat="machine" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">TENS therapy</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹100</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">टेन्स थेरेपी</span> · Per sitting · 15 min</span>
+          </li>
+          <li data-cat="machine" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Ultrasound therapy</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹150</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">अल्ट्रासाउंड थेरेपी</span> · Per sitting · 8–10 min</span>
+          </li>
+          <li data-cat="machine" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Shortwave diathermy (SWD)</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹150</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">शॉर्टवेव डायथर्मी</span> · Per sitting · 15 min</span>
+          </li>
+          <li data-cat="machine" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Traction (neck / back)</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹150</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">ट्रैक्शन (गर्दन / कमर)</span> · Per sitting · 15 min</span>
+          </li>
+          <li data-cat="machine" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Infrared therapy</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹100</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">इन्फ्रारेड थेरेपी</span> · Per sitting · 10 min</span>
+          </li>
+          <li data-cat="cupping" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Dry cupping</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹500</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">ड्राई कपिंग</span> · Single-use cups · 20 min</span>
+          </li>
+          <li data-cat="cupping" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Wet cupping (Hijama)</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹800</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">वेट कपिंग (हिजामा)</span> · Single-use cups & blades · 30 min</span>
+          </li>
+          <li data-cat="package" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">10-session physio package</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹2,500</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">10 सत्र फिजियो पैकेज</span> · Save ₹500 · valid 30 days</span>
+          </li>
+          <li data-cat="package" class="price-row group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-4 border-b border-navy/10 last:border-0">
+            <span class="font-semibold text-[17px] group-hover:text-saffron-dark transition-colors">Home visit (within 5 km)</span>
+            <span class="row-span-2 text-right font-display font-extrabold text-2xl tabular-nums whitespace-nowrap">₹600</span>
+            <span class="text-sm text-navy/55"><span class="font-hindi">घर पर उपचार (5 किमी तक)</span> · Per visit, includes session</span>
+          </li>
+          </ul>
+          <div class="mt-4 rounded-2xl bg-cream px-5 py-4 text-sm text-navy/65 flex flex-wrap items-center justify-between gap-3">
+            <span class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-saffron-dark"></i>Rates in Indian Rupees, per sitting unless stated. Your physio will tell you which treatments you need.</span>
+            <span class="font-semibold text-navy">Updated: Dec 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS · animation 08 Process draw ============ -->
+<section id="process" class="bg-navy-deep text-cream py-24 overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto"><p class="text-sm font-bold uppercase tracking-[.16em] text-saffron">How it works</p><h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-3">From first visit to pain-free, in 3 steps.</h2></div>
+    <div class="relative mt-16">
+      <!-- desktop wavy line -->
+      <svg class="hidden md:block absolute left-0 top-0 w-full h-[120px]" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M166 40 C 300 110, 380 -20, 500 40 S 700 110, 834 40" fill="none" stroke="rgba(247,244,236,.12)" stroke-width="3"/>
+        <path class="draw" d="M166 40 C 300 110, 380 -20, 500 40 S 700 110, 834 40" fill="none" stroke="#f2b134" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <!-- mobile vertical line -->
+      <svg class="md:hidden absolute left-[27px] top-6 h-[calc(100%-48px)] w-1" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 0 V100" stroke="rgba(247,244,236,.12)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        <path class="draw" d="M2 0 V100" stroke="#f2b134" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <ol class="relative grid md:grid-cols-3 gap-10 md:gap-6">
+        <li class="flex md:flex-col md:items-center md:text-center gap-5">
+          <span data-node class="relative z-10 grid place-items-center shrink-0 w-14 h-14 md:w-20 md:h-20 rounded-full border-2 border-cream/20 bg-navy-deep transition-colors duration-300"><span data-check class="text-navy"><i data-lucide="check" class="w-6 h-6 md:w-8 md:h-8" stroke-width="3"></i></span></span>
+          <div><h3 class="font-display font-bold text-2xl">Know the cause</h3><p class="text-cream/60 mt-2">A full check of posture, movement and pain points in your first visit.</p></div>
+        </li>
+        <li class="flex md:flex-col md:items-center md:text-center gap-5">
+          <span data-node class="relative z-10 grid place-items-center shrink-0 w-14 h-14 md:w-20 md:h-20 rounded-full border-2 border-cream/20 bg-navy-deep transition-colors duration-300"><span data-check class="text-navy"><i data-lucide="check" class="w-6 h-6 md:w-8 md:h-8" stroke-width="3"></i></span></span>
+          <div><h3 class="font-display font-bold text-2xl">Get a clear plan</h3><p class="text-cream/60 mt-2">Sessions, machines or cupping chosen for you, with the cost told upfront.</p></div>
+        </li>
+        <li class="flex md:flex-col md:items-center md:text-center gap-5">
+          <span data-node class="relative z-10 grid place-items-center shrink-0 w-14 h-14 md:w-20 md:h-20 rounded-full border-2 border-cream/20 bg-navy-deep transition-colors duration-300"><span data-check class="text-navy"><i data-lucide="check" class="w-6 h-6 md:w-8 md:h-8" stroke-width="3"></i></span></span>
+          <div><h3 class="font-display font-bold text-2xl">Move without pain</h3><p class="text-cream/60 mt-2">Back to work, walks and sleep, with exercises to keep it that way.</p></div>
+        </li>
+      </ol>
+      <div class="mt-14 text-center"><span id="finalPill" class="inline-flex items-center gap-2 rounded-full bg-saffron text-navy px-5 py-2.5 font-semibold"><i data-lucide="smile" class="w-5 h-5"></i>Most patients feel the change in week one</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / CLINIC ============ -->
+<section class="py-24">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="grid grid-cols-5 gap-4">
+      <img src="images/reception.jpg" alt="Mahaveer Physiotherapy Centre reception desk facing the street" class="col-span-3 rounded-[28px] aspect-[4/5] object-cover">
+      <div class="col-span-2 flex flex-col gap-4 pt-12">
+        <img src="images/treatment-room.jpg" alt="Treatment room" class="rounded-[22px] aspect-square object-cover">
+        <div class="rounded-[22px] bg-saffron p-5"><b class="font-display font-extrabold text-3xl block">6 days</b><span class="text-sm text-navy/75">a week, open for you</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="text-sm font-bold uppercase tracking-[.16em] text-saffron-dark">About the clinic</p>
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-3">A clean, calm space close to home.</h2>
+      <p class="text-lg text-navy/65 mt-5 leading-relaxed">Mahaveer Physiotherapy Centre was started to give our town the kind of physiotherapy people used to travel to the city for. Modern machines, trained hands and time to listen.</p>
+      <div class="mt-8 flex items-center gap-4 rounded-3xl bg-white border border-navy/10 p-5">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl bg-navy text-saffron"><i data-lucide="stethoscope" class="w-6 h-6"></i></span>
+        <div><b class="block text-lg font-semibold">Dr. [Name], BPT</b><span class="text-navy/60 text-sm">Physiotherapist & cupping therapist · [X]+ years</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS · animation 04 Review shuffle ============ -->
+<!-- SAMPLE REVIEWS: replace with real Google reviews (first name + initial) before launch -->
+<section class="bg-navy text-cream py-24 overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-[.16em] text-saffron">Patient stories</p>
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-3">What our patients say.</h2>
+      <p class="text-cream/60 mt-4 text-lg">★ <b class="text-cream">4.9 average</b> from 212 Google reviews</p>
+      <button id="nextReview" class="mt-8 inline-flex items-center gap-2 rounded-full border border-cream/25 px-5 py-3 font-semibold hover:border-saffron hover:text-saffron active:scale-95 transition">Next review <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+    </div>
+    <div id="deck" class="relative h-[320px] sm:h-[300px]">
+      <figure class="review absolute inset-x-0 top-0 rounded-3xl bg-cream text-navy p-8 shadow-2xl">
+        <div class="text-saffron-dark tracking-widest">★★★★★</div>
+        <blockquote class="font-display text-xl sm:text-2xl font-semibold leading-snug mt-4">“My back pain of 3 years is almost gone after 8 sessions. Doctor explained every exercise patiently.”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3"><span class="grid place-items-center w-10 h-10 rounded-full bg-saffron font-bold">R</span><span><b>Ramesh K.</b><span class="block text-xs text-navy/50">Verified patient</span></span></figcaption>
+      </figure>
+      <figure class="review absolute inset-x-0 top-0 rounded-3xl bg-cream text-navy p-8 shadow-2xl">
+        <div class="text-saffron-dark tracking-widest">★★★★★</div>
+        <blockquote class="font-display text-xl sm:text-2xl font-semibold leading-snug mt-4">“Tried cupping for neck stiffness. Very clean, new cups for every patient. Felt light the same day.”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3"><span class="grid place-items-center w-10 h-10 rounded-full bg-sky font-bold">S</span><span><b>Sana M.</b><span class="block text-xs text-navy/50">Verified patient</span></span></figcaption>
+      </figure>
+      <figure class="review absolute inset-x-0 top-0 rounded-3xl bg-cream text-navy p-8 shadow-2xl">
+        <div class="text-saffron-dark tracking-widest">★★★★★</div>
+        <blockquote class="font-display text-xl sm:text-2xl font-semibold leading-snug mt-4">“They came home for my father after his stroke. Now he walks to the gate on his own.”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3"><span class="grid place-items-center w-10 h-10 rounded-full bg-wa text-white font-bold">A</span><span><b>Ankit P.</b><span class="block text-xs text-navy/50">Verified patient</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING · animation 12 Click → success ============ -->
+<section id="book" class="py-24">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="rounded-[36px] bg-white border border-navy/10 overflow-hidden grid lg:grid-cols-5">
+      <div class="lg:col-span-3 p-8 sm:p-12">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight">Book your visit in a minute.</h2>
+        <p class="text-navy/60 mt-3 text-lg">Fill this in and we'll open WhatsApp with your details ready to send.</p>
+        <form id="bookForm" class="mt-8 grid sm:grid-cols-2 gap-4">
+          <label class="text-sm font-medium">Your name<input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-2xl border border-navy/15 bg-cream/50 px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-4 focus:ring-saffron/20 transition"></label>
+          <label class="text-sm font-medium">Phone<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" class="mt-1.5 w-full rounded-2xl border border-navy/15 bg-cream/50 px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-4 focus:ring-saffron/20 transition"></label>
+          <label class="text-sm font-medium">Problem<select name="problem" class="mt-1.5 w-full rounded-2xl border border-navy/15 bg-cream/50 px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-4 focus:ring-saffron/20 transition"><option>Back pain</option><option>Neck pain</option><option>Knee pain</option><option>Shoulder pain</option><option>Cupping (Hijama)</option><option>Paralysis rehab</option><option>Other</option></select></label>
+          <label class="text-sm font-medium">Preferred day<select name="day" class="mt-1.5 w-full rounded-2xl border border-navy/15 bg-cream/50 px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-4 focus:ring-saffron/20 transition"><option>Today</option><option>Tomorrow</option><option>This week</option></select></label>
+          <button id="bookBtn" class="sm:col-span-2 mt-2 relative overflow-hidden rounded-2xl bg-navy text-cream py-4 font-semibold hover:bg-navy-deep active:scale-[.98] transition-colors">
+            <span data-state="idle" class="inline-flex items-center gap-2"><i data-lucide="send" class="w-5 h-5"></i>Send on WhatsApp</span>
+            <span data-state="done" class="absolute inset-0 hidden items-center justify-center gap-2 bg-wa"><i data-lucide="circle-check" class="w-5 h-5"></i>WhatsApp opened, just press send</span>
+          </button>
+        </form>
+      </div>
+      <div class="lg:col-span-2 bg-navy text-cream p-8 sm:p-12 flex flex-col gap-7">
+        <div class="flex gap-4"><i data-lucide="map-pin" class="w-6 h-6 text-saffron shrink-0"></i><div><b class="block">Address</b><span class="text-cream/65">Hazratganj, Lucknow, Uttar Pradesh 226001</span></div></div>
+        <div class="flex gap-4"><i data-lucide="clock" class="w-6 h-6 text-saffron shrink-0"></i><div><b class="block">Timings</b><span class="text-cream/65">Mon–Sat 9 AM – 8 PM<br>Sunday 10 AM – 1 PM</span></div></div>
+        <div class="flex gap-4"><i data-lucide="phone" class="w-6 h-6 text-saffron shrink-0"></i><div><b class="block">Call / WhatsApp</b><a href="tel:+919930870979" class="text-cream/65 hover:text-saffron transition-colors">+91 99308 70979</a></div></div>
+        <div class="flex gap-4"><i data-lucide="mail" class="w-6 h-6 text-saffron shrink-0"></i><div><b class="block">Email</b><a href="mailto:info@techfami.com" class="text-cream/65 hover:text-saffron transition-colors break-all">info@techfami.com</a></div></div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hazratganj%2C+Lucknow" class="mt-auto group inline-flex items-center justify-between rounded-2xl bg-cream/10 px-5 py-4 hover:bg-cream/15 transition-colors"><span class="font-semibold">Get directions</span><i data-lucide="arrow-up-right" class="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-navy/10 pt-10 pb-40 text-sm text-navy/55">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+    <span class="flex items-center gap-2 font-display font-extrabold text-navy text-lg"><i data-lucide="activity" class="w-5 h-5 text-saffron-dark"></i>Mahaveer Physiotherapy Centre</span>
+    <span class="flex flex-wrap gap-x-5 gap-y-1"><a href="tel:+919930870979" class="hover:text-navy transition-colors">+91 99308 70979</a><a href="mailto:info@techfami.com" class="hover:text-navy transition-colors">info@techfami.com</a><span>© 2026 Mahaveer Physiotherapy Centre</span></span>
+  </div>
+</footer>
+
+
+<!-- ============ FLOATING CALL + WHATSAPP (always visible) ============ -->
+<div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex flex-col items-end gap-3 print:hidden" aria-label="Quick contact">
+  <a href="tel:+919930870979" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-navy text-saffron ring-4 ring-saffron/25 shadow-[0_10px_30px_-4px_rgba(242,177,52,.75)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Call +91 99308 70979">
+    <span class="fab-glow absolute inset-0 rounded-full bg-saffron/50" aria-hidden="true"></span>
+    <i data-lucide="phone-call" class="relative w-6 h-6 sm:w-7 sm:h-7"></i>
+    <span class="hidden sm:block absolute right-full mr-3 whitespace-nowrap rounded-full bg-navy text-cream text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition duration-200">Call +91 99308 70979</span>
+  </a>
+  <a href="https://wa.me/919930870979" target="_blank" rel="noopener" class="group relative grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-wa text-white ring-4 ring-wa/25 shadow-[0_10px_30px_-4px_rgba(31,168,85,.8)] hover:scale-110 active:scale-95 transition-transform duration-200" aria-label="Chat on WhatsApp">
+    <span class="fab-glow fab-glow-delay absolute inset-0 rounded-full bg-wa/50" aria-hidden="true"></span>
+    <svg class="relative w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+    <span class="hidden sm:block absolute right-full mr-3 whitespace-nowrap rounded-full bg-wa text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition duration-200">Chat on WhatsApp</span>
+  </a>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+lucide.createIcons();
+const WHATSAPP = '919930870979';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap = typeof gsap !== 'undefined';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- navbar ---------- */
+const nav = $('#nav');
+addEventListener('scroll', () => { const s = scrollY > 10; nav.classList.toggle('border-navy/10', s); nav.classList.toggle('shadow-[0_8px_24px_-18px_rgba(11,23,48,.5)]', s); }, { passive: true });
+const btn = $('#menuBtn'), menu = $('#mobileMenu');
+btn.addEventListener('click', () => {
+  const open = menu.classList.toggle('grid-rows-[1fr]'); menu.classList.toggle('grid-rows-[0fr]', !open);
+  btn.setAttribute('aria-expanded', open); btn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="w-5 h-5"></i>`; lucide.createIcons();
+});
+$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => { if (btn.getAttribute('aria-expanded') === 'true') btn.click(); }));
+
+/* ---------- helpers ---------- */
+// run once when an element scrolls into view
+function onView(el, fn, threshold = 0.35) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold });
+  io.observe(el);
+}
+function prepDraw(path) { const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; return L; }
+const isMobile = matchMedia('(max-width: 767px)').matches;
+
+/* ---------- final states (reduced motion or no GSAP) ---------- */
+if (reduce || !hasGsap) {
+  document.documentElement.classList.remove('js-anim');
+  $$('[data-node]').forEach(n => n.classList.add('bg-saffron', 'border-saffron'));
+  const ring = $('#ring'); ring.style.strokeDasharray = 326.7; ring.style.strokeDashoffset = 326.7 * (1 - .86);
+} else {
+  /* 01 HERO REVEAL: words in with blur, then text, photo and cards. ~2.3s, once */
+  const ul = $('#underline'); prepDraw(ul);
+  gsap.set('.w', { autoAlpha: 0, y: 40, filter: 'blur(12px)' });
+  gsap.set('[data-hero="fade"]', { autoAlpha: 0, y: 16 });
+  gsap.set('[data-hero="media"]', { autoAlpha: 0, y: 28 });
+  gsap.set('[data-hero="card"]', { autoAlpha: 0, y: 20 });
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .to('[data-hero="fade"]:first-child', { autoAlpha: 1, y: 0, duration: .4 })
+    .to('.w', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .7, stagger: .12 }, '-=.2')
+    .to(ul, { strokeDashoffset: 0, duration: .5, ease: 'power2.inOut' }, '-=.25')
+    .to('[data-hero="media"]', { autoAlpha: 1, y: 0, duration: .8 }, '-=1.0')
+    .to('[data-hero="fade"]:not(:first-child)', { autoAlpha: 1, y: 0, duration: .5, stagger: .08 }, '-=.6')
+    .to('[data-hero="card"]', { autoAlpha: 1, y: 0, duration: .5, stagger: .12, ease: 'back.out(1.6)' }, '-=.3');
+
+  /* 05 COUNT-UP STATS: ring, number, bars, trend line. Once on view */
+  const ring = $('#ring'), C = 2 * Math.PI * 52, trend = $('#trend');
+  ring.style.strokeDasharray = C; ring.style.strokeDashoffset = C; prepDraw(trend);
+  const nums = $$('[data-num]'); nums.forEach(n => n.textContent = '0');
+  gsap.set('#bars span', { scaleY: 0 });
+  onView($('#results'), () => {
+    const t = { p: 0 };
+    gsap.to(t, { p: 1, duration: 2, ease: 'power3.out', onUpdate() {
+      ring.style.strokeDashoffset = C * (1 - .86 * t.p);
+      nums.forEach(n => { const end = +n.dataset.num, d = +(n.dataset.dec || 0), v = end * t.p;
+        n.textContent = n.dataset.format ? Math.round(v).toLocaleString('en-IN') : v.toFixed(d); });
+    }});
+    gsap.to('#bars span', { scaleY: 1, duration: .7, stagger: .08, ease: 'power3.out', delay: .2 });
+    gsap.to(trend, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', delay: .6 });
+  });
+
+  /* 06 BENTO BUILD: tiles settle into place, subtle (no rotation on mobile) */
+  const tiles = $$('[data-tile]');
+  gsap.set(tiles, { autoAlpha: 0, y: 30, scale: isMobile ? 1 : .96, rotation: (i) => isMobile ? 0 : [-2, 2, -1.5, 1.5, -1, 1][i] });
+  onView($('#bento'), () => gsap.to(tiles, { autoAlpha: 1, y: 0, scale: 1, rotation: 0, duration: .8, stagger: .12, ease: 'back.out(1.4)' }), .2);
+
+  /* 08 PROCESS DRAW: line draws, each node fills as the line reaches it */
+  const draws = $$('#process .draw'); draws.forEach(prepDraw);
+  const nodes = $$('[data-node]'), checks = $$('[data-check]');
+  gsap.set(checks, { scale: 0 }); gsap.set('#finalPill', { autoAlpha: 0, y: 12 });
+  onView($('#process ol'), () => {
+    const tl = gsap.timeline();
+    tl.to(draws, { strokeDashoffset: 0, duration: 2, ease: 'power1.inOut' }, 0);
+    nodes.forEach((n, i) => {
+      tl.add(() => n.classList.add('bg-saffron', 'border-saffron'), i);
+      tl.to(checks[i], { scale: 1, duration: .45, ease: 'back.out(2)' }, i);
+    });
+    tl.to('#finalPill', { autoAlpha: 1, y: 0, duration: .5, ease: 'power3.out' }, 2.1);
+  }, .4);
+}
+
+/* ---------- 04 REVIEW SHUFFLE (pauses on hover, button for manual) ---------- */
+(function () {
+  let cards = $$('#deck .review'); const deck = $('#deck');
+  const pos = i => ({ y: i * 28, scale: 1 - i * .06, autoAlpha: [1, .55, .3][i] ?? 0, zIndex: 3 - i, x: 0, rotation: 0 });
+  const layout = (animate) => cards.forEach((c, i) => hasGsap ? gsap[animate ? 'to' : 'set'](c, { ...pos(i), duration: .6, ease: 'back.out(1.4)' }) : Object.assign(c.style, { transform: `translateY(${i*28}px) scale(${1-i*.06})`, opacity: [1,.55,.3][i], zIndex: 3 - i }));
+  layout(false);
+  let busy = false;
+  function next() {
+    if (busy) return; busy = true;
+    const top = cards.shift(); cards.push(top);
+    if (!hasGsap || reduce) { layout(false); busy = false; return; }
+    gsap.to(top, { x: '-110%', rotation: -18, autoAlpha: 0, duration: .5, ease: 'power2.in', onComplete() {
+      gsap.set(top, { ...pos(cards.length - 1), autoAlpha: 0 }); layout(true); setTimeout(() => busy = false, 600);
+    }});
+    cards.slice(0, -1).forEach((c, i) => gsap.to(c, { ...pos(i), duration: .6, ease: 'back.out(1.4)', delay: .15 }));
+  }
+  $('#nextReview').addEventListener('click', next);
+  if (!reduce) {
+    let timer, hover = false;
+    deck.addEventListener('mouseenter', () => hover = true); deck.addEventListener('mouseleave', () => hover = false);
+    onView(deck, () => { timer = setInterval(() => { if (!hover && !document.hidden) next(); }, 3500); }, .5);
+  }
+})();
+
+/* ---------- PRICE LIST: filter tabs + print ---------- */
+(function () {
+  const tabs = $$('#priceTabs [data-filter]'), rows = $$('.price-row');
+  const ON = ['bg-navy', 'text-cream'], OFF = ['bg-cream', 'text-navy', 'hover:bg-sand'];
+  function select(tab, animate = true) {
+    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.classList.remove(...ON, ...OFF); t.classList.add(...(on ? ON : OFF)); });
+    const f = tab.dataset.filter;
+    const shown = rows.filter(r => f === 'all' || r.dataset.cat === f);
+    rows.forEach(r => r.classList.toggle('hidden', !shown.includes(r)));
+    if (animate && hasGsap && !reduce) gsap.fromTo(shown, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .3, stagger: .03, ease: 'power2.out' });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => select(t)));
+  select(tabs[0], false);
+  $('#printRates').addEventListener('click', () => { select(tabs[0], false); if (hasGsap) gsap.set(rows, { autoAlpha: 1, y: 0 }); window.print(); });
+})();
+
+/* ---------- 12 CLICK → SUCCESS: tied to the real action (opening WhatsApp) ---------- */
+$('#bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = `Hello Mahaveer Physiotherapy Centre, I'd like to book an appointment.\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nProblem: ${f.get('problem')}\nPreferred day: ${f.get('day')}`;
+  const win = window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+  if (!win) { location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`; return; }
+  const done = $('#bookBtn [data-state="done"]'); done.classList.replace('hidden', 'flex');
+  if (hasGsap && !reduce) {
+    gsap.fromTo(done, { yPercent: 100 }, { yPercent: 0, duration: .45, ease: 'power3.out' });
+    gsap.fromTo(done.querySelector('svg'), { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.2)', delay: .2 });
+  }
+});
+
+/* safety: if anything fails, never leave the hero hidden */
+setTimeout(() => { if (!hasGsap) document.documentElement.classList.remove('js-anim'); }, 0);
+</script>
+</body>
+</html>
